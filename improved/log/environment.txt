@@ -1,0 +1,8 @@
+Thu Dec 24 21:18:53 PST 2026
+ProductName:		macOS ProductVersion:		27.2.1 BuildVersion:		26B131 
+Python 3.11.11
+pandas 2.2.3
+numpy 1.26.4
+openpyxl 3.1.5
+PyMuPDF 1.27.2
+clean copy in a temporary folder: identical outputs; with an input removed the script stops with a message

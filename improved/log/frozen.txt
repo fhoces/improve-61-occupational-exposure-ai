@@ -1,0 +1,32 @@
+FROZEN BEFORE ANY RUN. Study 61, "Occupational, industry, and geographic exposure to artificial intelligence". Thu Dec 24 21:17:23 PST 2026
+
+MAIN NUMBER: the AI Occupational Exposure score (AIOE) of 774 occupations, sheet "Appendix A" of AIOE_DataAppendix.xlsx.
+
+MATCH RULE, word for word from the plan:
+"All 774 scores of Appendix A. Match rule, fixed now: same 774 codes, and every score equal at three decimals. A shuffled weight or the ten applications without one must fail this rule: run both as tests."
+
+HOW IT IS APPLIED: our score and the authors' score are each written with seven significant digits (what Stata's single precision holds), then rounded to three decimals,
+halves away from zero (as Excel and Stata show a number). They must be the same text. A miss is reported as a miss, with the unrounded gap beside it.
+
+STOPS (plan): the set of codes differs from 774; or more than 5 scores differ at three decimals after one search for the cause.
+SECOND CHECK FROM THE PLAN: 52 ability names match on both sides.
+OPTIONAL TARGETS: Appendix E (52 ability scores, at the digits printed in the sheet), Appendix B (250 industries, three decimals).
+
+TESTS THAT MUST FAIL THE RULE
+1. Each of the ten applications left out, one at a time (10 runs).
+2. "A shuffled weight": all ten weights in application_list.dta are 1, so a shuffle of these weights changes nothing and cannot fail. A slip in the plan. In its place the 52 ability
+   scores are shuffled over the ability names (fixed seed 1). The rule is not touched.
+3. Added: each O*NET code counted once in the average of an occupation (the way of the authors' program of 2023).
+
+CHOICES THE CODE LEAVES OPEN
+- Precision: Stata keeps a new variable in single precision by default and calculates in double. We do the same: every "gen" and "egen" result is stored in single precision. It matters
+  here because the step that removes repeated rows compares stored values. xpose is taken to store in single precision too (from its help text as we remember it; Stata was not run).
+- Repeated rows: the do-file's second "duplicates drop" (line 168) leaves several rows per O*NET code because the marks for cognitive and sensory abilities stay in the data. The averages by
+  occupation (lines 174 to 184) then count a code once per row left. The code is followed as written.
+- Standard deviation: n minus 1, over the occupations kept after the match with the occupation list (line 199).
+- Industries: "**" in employment becomes missing (destring, force); a missing share adds nothing to the sum.
+- Codes of Appendix B have four digits, the data six: compared by the first four (no script of the authors makes this step).
+
+ALREADY SEEN: our work of 22 December 2026 on "How will Language Modelers like ChatGPT Affect Occupations and Industries?" computed this score both ways as a side check. With the repeated rows all
+774 scores were within 0.0000021 of Appendix A; without them they differed by up to 0.038. So the main result is expected, not blind. Appendix B and E were never computed by us before.
+PLAN SLIP, no effect: the unpacked folder on the disk no longer holds abilities_2020.dta. It was taken from the authors' original zip (sha256 as recorded).

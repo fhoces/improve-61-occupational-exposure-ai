@@ -1,0 +1,12 @@
+__pycache__/
+*.pdf
+*.zip
+*.dta
+*.xlsx
+*.do
+improved/inputs/*
+!improved/inputs/SOURCES.tsv
+# made by the program; they repeat the authors' published tables row by row
+improved/out/aioe.csv
+improved/out/aiie.csv
+improved/out/ability_exposure.csv

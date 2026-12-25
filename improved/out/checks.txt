@@ -1,0 +1,27 @@
+ability names that match on both sides: 52; O*NET codes: 968
+rows left per O*NET code after the removal of repeated rows: 20 to 34
+occupations: 774 with abilities, 841 in the occupation list, 774 in both and kept
+industry rows for single occupations: 36621; with a score: 29180; of these with no employment number: 2007
+[passed] 1. Main output, Appendix A: same 774 codes, every score equal at three decimals: 774 of 774 equal; codes the same: True; largest gap before rounding 2.5e-06
+      11-1011: ours 1.334246, theirs 1.334246
+      11-1021: ours 0.5748774, theirs 0.5748773
+      29-9092: ours 1.527668, theirs 1.527667
+      27-2031: ours -2.669758, theirs -2.669758
+[passed] 2. Appendix E: 52 abilities, equal at three decimals: 52 of 52 equal; names the same: True; largest gap 5.0e-04
+[passed] 3a. Appendix B, the 243 industries with a four-digit code of their own, equal at three decimals: 243 of 243 equal; codes the same: True; largest gap 1.3e-06
+[passed] 3b. Appendix B, the 7 industries that share a code (3250, 3320, 4240), paired by their order within the code: 7 of 7 equal; largest gap 8.5e-08. Paired by title instead: 1 of 7 equal
+[passed] 4. Must fail: without the application 'abstract strategy games': fails the rule, 22 of 774 equal; largest gap 0.1060
+[passed] 4. Must fail: without the application 'real-time video games': fails the rule, 24 of 774 equal; largest gap 0.1677
+[passed] 4. Must fail: without the application 'image recognition': fails the rule, 3 of 774 equal; largest gap 0.1346
+[passed] 4. Must fail: without the application 'visual question answering': fails the rule, 10 of 774 equal; largest gap 0.1037
+[passed] 4. Must fail: without the application 'generating images': fails the rule, 13 of 774 equal; largest gap 0.1409
+[passed] 4. Must fail: without the application 'reading comprehension': fails the rule, 13 of 774 equal; largest gap 0.1799
+[passed] 4. Must fail: without the application 'language modeling': fails the rule, 4 of 774 equal; largest gap 0.1949
+[passed] 4. Must fail: without the application 'translation': fails the rule, 8 of 774 equal; largest gap 0.1876
+[passed] 4. Must fail: without the application 'speech recognition': fails the rule, 12 of 774 equal; largest gap 0.1586
+[passed] 4. Must fail: without the application 'instrumental track recognition': fails the rule, 16 of 774 equal; largest gap 0.1150
+[passed] 4. Must fail: ability scores shuffled over the abilities: fails the rule, 0 of 774 equal; largest gap 6.5128
+[passed] 4. Must fail: each O*NET code counted once (the program of 2023): fails the rule, 635 of 774 equal; largest gap 0.0379
+[passed] 4. Must fail: nothing stored in single precision: fails the rule, 682 of 774 equal; largest gap 0.0144
+MAIN RESULT, the match rule and the wrong versions that must fail it: passed
+OTHER CHECKS: 3 of 3 passed
