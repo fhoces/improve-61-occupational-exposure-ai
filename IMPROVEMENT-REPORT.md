@@ -5,8 +5,8 @@
 | Study | Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses |
 | Authors | Edward Felten, Manav Raj and Robert Seamans, 2021 |
 | Version used | Strategic Management Journal 42(12), https://doi.org/10.1002/smj.3286, through the authors' public files (the article itself was not read, see section 5) |
-| Census score before | 4 of 7: licensed software, needs Stata |
-| Census score after | 6 of 7: runs from the processed data the authors posted and the main output matches; marks "our translation" and "the authors' processed data". |
+| Census score before | 3 of 6: licensed software, needs Stata |
+| Census score after | 5 of 6: runs from the processed data the authors posted and the main output matches; marks "our translation" and "the authors' processed data". |
 | Date | 24 December 2026 |
 | Done by | Claude Opus 5.6, from a plan by the same model, and checked by a second agent, under the census project's improvement protocol |
 | Cost | 1.96 dollars at API list prices: 1.07 for the searches, the code and its checks and 0.89 for the second check and this repository. The same agents did another study at the same time, and the cost is divided between the studies |
@@ -14,7 +14,7 @@
 ## 1. Summary
 The authors posted their data and code, but the code needs Stata, a paid program. This work translates to Python the part that
 scores occupations, abilities and industries. All 774 occupation scores equal the ones the authors published, at three decimals,
-which moves the study from 4 to 6 of 7.
+which moves the study from 3 to 5 of 6.
 
 ## 2. What the authors published
 - **GitHub**, https://github.com/AIOE-Data/AIOE, no license stated: two Stata programs, the data they read, and three Excel
@@ -65,7 +65,7 @@ The result was not a surprise: the side check of 22 December 2026 named above ha
 
 ## 5. What it does not do
 - It does not start from raw data. The table that links AI applications to abilities is an average of survey answers, and the
-  answers are not published. The O*NET file is the authors' extract. This is why the level is 6 and not 7.
+  answers are not published. The O*NET file is the authors' extract. This is why the level is 5 and not 6.
 - It does not make the scores by county (Appendix C).
 - It does not redo the validation exercises of the article. The article was not read, so the numbers to match are those of the
   authors' workbook.
